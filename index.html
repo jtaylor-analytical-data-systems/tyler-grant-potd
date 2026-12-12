@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pickin' On The Dead</title>
+  <meta name="description" content="Pickin' On The Dead: Colorado bluegrass band playing the music of the Grateful Dead, with Tyler Grant, Ace Engfer, Sean 'Magic' Macaulay and Michael Kirkpatrick." />
+  <meta property="og:title" content="Pickin' On The Dead" />
+  <meta property="og:description" content="Colorado bluegrass, playing the Grateful Dead. Tour dates and band info." />
+  <meta property="og:image" content="img/og.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta name="theme-color" content="#7a2a17" />
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Bitter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canyon: #7a2a17;     /* Gates of Lodore sandstone at dusk */
+      --canyon-dk: #561b0e;
+      --sand: #f2dcb3;
+      --sand-dim: #d9bf94;
+      --river: #1f6f6a;
+      --sun: #f0a830;
+      --ink: #2a120a;
+      --display: 'Rye', 'Georgia', serif;
+      --body: 'Bitter', Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: var(--canyon); color: var(--sand); font: 1.0625rem/1.75 var(--body); overflow-x: clip; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+    .wrap { width: min(1180px, 100% - 3rem); margin-inline: auto; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Hero: split handbill */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); min-height: min(100svh, 940px); }
+    .hero-text { display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem clamp(1.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4rem); }
+    .hero nav { display: flex; gap: 1.5rem; font-weight: 600; font-size: .95rem; }
+    .hero nav a { text-decoration: none; }
+    .hero nav a:first-child { margin-right: auto; }
+    .hero nav a:hover { color: var(--sun); }
+    h1 { font-family: var(--display); font-weight: 400; line-height: .92; color: var(--sand); margin: 2rem 0 1.5rem; }
+    h1 span { display: block; }
+    h1 .l1 { font-size: clamp(4rem, 11vw, 9rem); }
+    h1 .l2 { font-size: clamp(2rem, 5.2vw, 4.25rem); color: var(--sun); margin: .35rem 0 .45rem; }
+    h1 .l3 { font-size: clamp(4.6rem, 12.5vw, 10.25rem); }
+    .rule { height: 6px; background: repeating-linear-gradient(90deg, var(--sand) 0 18px, transparent 18px 26px); opacity: .55; margin-bottom: 1.25rem; max-width: 520px; }
+    .tag { font-size: clamp(1.05rem, 1.6vw, 1.3rem); max-width: 34ch; }
+    .cta { display: inline-block; margin-top: 1.75rem; background: var(--sun); color: var(--ink); text-decoration: none; font-weight: 700; padding: .9rem 1.6rem; border-radius: 4px; box-shadow: 4px 4px 0 var(--canyon-dk); }
+    .cta:hover { background: var(--sand); }
+    .hero-photo { position: relative; }
+    .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
+
+    section { padding-block: clamp(4rem, 9vw, 7rem); }
+    h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.05; margin-bottom: 2rem; color: var(--sun); }
+
+    /* Bio */
+    .bio { background: var(--canyon-dk); }
+    .bio-cols { columns: 2 22rem; column-gap: 3.5rem; }
+    .bio p { margin-bottom: 1.3rem; break-inside: avoid; }
+    .bio p:last-child { font-style: italic; color: var(--sand-dim); }
+
+    /* Stage photo break */
+    .stage img { width: 100%; height: clamp(280px, 52vw, 640px); object-fit: cover; object-position: 50% 45%; }
+
+    /* Band */
+    .band-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .band-grid img { border: 10px solid var(--sand); box-shadow: 8px 8px 0 var(--canyon-dk); transform: rotate(-1.2deg); }
+    .players { list-style: none; counter-reset: p; }
+    .players li { padding: .9rem 0; border-bottom: 2px dashed rgba(242,220,179,.35); }
+    .players strong { display: block; font-size: 1.3rem; }
+    .players span { color: var(--sand-dim); }
+    .lr { font-style: italic; color: var(--sand-dim); margin-bottom: .5rem; }
+
+    /* Tour: ticket stubs */
+    .tour { background: var(--river); }
+    .tour h2 { color: var(--sand); }
+    .shows { list-style: none; display: grid; gap: 1rem; }
+    .show { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; background: var(--sand); color: var(--ink); border-radius: 6px; padding: 1.1rem 1.5rem 1.1rem 0; position: relative;
+      -webkit-mask: radial-gradient(circle 12px at 7rem 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 12px at 7rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+              mask: radial-gradient(circle 12px at 7rem 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 12px at 7rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+    .show time { text-align: center; border-right: 2px dashed rgba(42,18,10,.35); line-height: 1.1; padding: .2rem 0; }
+    .show time .m { display: block; font-weight: 700; color: var(--canyon); }
+    .show time .d { display: block; font-family: var(--display); font-size: 2.5rem; line-height: 1; }
+    .show time .w { display: block; font-size: .85rem; }
+    .show .where strong { display: block; font-size: 1.25rem; }
+    .show .where em { display: block; color: var(--river); }
+    .btn { display: inline-block; background: var(--canyon); color: var(--sand); font-weight: 700; text-decoration: none; padding: .7rem 1.2rem; border-radius: 4px; white-space: nowrap; }
+    .btn:hover { background: var(--ink); }
+    .btn[aria-disabled="true"] { background: transparent; color: var(--canyon); border: 2px solid var(--canyon); }
+    .empty { background: var(--sand); color: var(--ink); padding: 1.5rem 1.75rem; border-radius: 6px; font-size: 1.15rem; }
+    .empty a { color: var(--canyon); font-weight: 700; }
+
+    footer { background: var(--canyon-dk); padding: 2.5rem 0; font-size: .95rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer nav { display: flex; gap: 1.5rem; }
+    footer a:hover { color: var(--sun); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-photo { height: 85vw; }
+      .band-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .show { grid-template-columns: 5rem minmax(0, 1fr); padding-right: 1rem;
+        -webkit-mask: radial-gradient(circle 10px at 5rem 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at 5rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+                mask: radial-gradient(circle 10px at 5rem 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at 5rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+      .show .btn { grid-column: 2; justify-self: start; }
+      .show time { grid-row: span 2; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="hero-text">
+        <nav aria-label="Page sections">
+          <a href="https://www.tylergrant.com">Tyler Grant</a>
+          <a href="#about">About</a>
+          <a href="#band">Band</a>
+          <a href="#dates">Tour dates</a>
+        </nav>
+        <div>
+          <h1><span class="l1">Pickin'</span><span class="l2">On The</span><span class="l3">Dead</span></h1>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="tag">Colorado bluegrass, playing the music of the Grateful Dead</p>
+          <a class="cta" href="#dates">See tour dates</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <picture>
+          <source type="image/webp" srcset="img/tyler-wwg.webp" />
+          <img src="img/tyler-wwg.jpg" alt="Tyler Grant playing electric guitar on stage, seen from behind, facing a festival crowd with snowy mountains beyond" fetchpriority="high" />
+        </picture>
+      </div>
+    </header>
+
+    <section id="about" class="bio">
+      <div class="wrap">
+        <h2>About the band</h2>
+        <div class="bio-cols">
+<p>Colorado-based Pickin' On The Dead evolved over several opportunities to entertain the ubiquitous Deadhead population at WinterWonderGrass Festival, and established itself even further with several long, strange Expeditions with Adrift Dinosaur’s RiverWonderGrass series through the mystical Gates Of Lodore on the Green River in Dinosaur National Monument.</p>
+<p>National Flatpicking Champ Tyler Grant maneuvers the guitar, accompanied by steadfast bassist Ace Engfer, groove-meister Sean ‘Magic’ Macaulay on drums (both Grant Farm bandmates w/Tyler), &amp; the wildly entertaining Michael Kirkpatrick on mandolin. Lead &amp; harmony vocals are shared among the group, which brings the Grateful Dead experience to an all-new Rocky Mountain High, with no fear of diving into some hot jams &amp; liquid flows.</p>
+<p>Sometimes we play acoustic, sometimes electric. Sometimes it's just us, sometimes there are special guests. No matter how, when or where, we always bring our passion for the music and our unique take on how to present it.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stage">
+      <picture>
+        <source type="image/webp" srcset="img/hero-1200.webp 1200w, img/hero-2000.webp 2000w" sizes="100vw" />
+        <img src="img/hero-2000.jpg" srcset="img/hero-1200.jpg 1200w, img/hero-2000.jpg 2000w" sizes="100vw" loading="lazy" alt="Pickin' On The Dead on the main stage at WinterWonderGrass, playing to a packed festival crowd" />
+      </picture>
+    </div>
+
+    <section id="band">
+      <div class="wrap band-grid">
+        <picture>
+          <source type="image/webp" srcset="img/band.webp" />
+          <img src="img/band.jpg" width="1400" height="1050" alt="Pickin' On The Dead on an outdoor stage, left to right: Michael Kirkpatrick, Sean Macaulay, Ace Engfer and Tyler Grant" />
+        </picture>
+        <div>
+          <h2>The band</h2>
+          <p class="lr">Left to right</p>
+          <ul class="players">
+<li><strong>Michael Kirkpatrick</strong><span>Mandolin, vocals</span></li>
+<li><strong>Sean ‘Magic’ Macaulay</strong><span>Drums, vocals</span></li>
+<li><strong>Ace Engfer</strong><span>Bass, vocals</span></li>
+<li><strong>Tyler Grant</strong><span>Guitar, vocals</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="dates" class="tour" aria-labelledby="dates-title">
+      <div class="wrap">
+        <h2 id="dates-title">Tour dates</h2>
+        <div id="show-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Pickin' On The Dead</span>
+      <nav aria-label="More from Tyler Grant">
+        <a href="https://www.tylergrant.com">tylergrant.com</a>
+        <a href="https://jams.tylergrant.com">Monday jam archive</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" crossorigin="anonymous"></script>
+  <script>
+    /*
+      TOUR DATES come from the "POTD Tour Dates" Google Sheet (Shows tab).
+      SHEET_CSV_URL is the sheet's File > Share > Publish to web link for the Shows tab, as CSV.
+      Columns: Date | Venue | Location | Ticket Link | Note. Past shows hide automatically.
+    */
+    const SHEET_CSV_URL = '__CSV__';
+
+    (function () {
+      const el = document.getElementById('show-list');
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const empty = '<p class="empty">New dates are on the way. For booking and updates, visit <a href="https://www.tylergrant.com">tylergrant.com</a>.</p>';
+
+      // Accepts 2027-03-20 or 3/20/2027 (or 3/20/27). Returns a local Date or null.
+      function parseDate(v) {
+        v = String(v || '').trim();
+        let m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+        m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+        if (m) { let y = +m[3]; if (y < 100) y += 2000; return new Date(y, +m[1] - 1, +m[2]); }
+        return null;
+      }
+      function safeUrl(u) {
+        u = String(u || '').trim();
+        if (/^https?:\/\//i.test(u)) return u;
+        if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(u)) return 'https://' + u;  // e.g. www.etix.com/...
+        return '';
+      }
+
+      function render(rows) {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const shows = rows.map(r => {
+          const k = {}; Object.keys(r).forEach(h => k[h.trim().toLowerCase()] = (r[h] || '').trim());
+          return { dt: parseDate(k['date']), venue: k['venue'], city: k['location'], tickets: safeUrl(k['ticket link']), note: k['note'] };
+        }).filter(s => s.dt && !isNaN(s.dt) && s.venue && s.dt >= today)
+          .sort((a, b) => a.dt - b.dt);
+        if (!shows.length) { el.innerHTML = empty; return; }
+        el.innerHTML = '<ol class="shows">' + shows.map(s => {
+          const label = days[s.dt.getDay()] + ', ' + months[s.dt.getMonth()] + ' ' + s.dt.getDate() + ', ' + s.dt.getFullYear();
+          const iso = s.dt.getFullYear() + '-' + String(s.dt.getMonth() + 1).padStart(2, '0') + '-' + String(s.dt.getDate()).padStart(2, '0');
+          const btn = s.tickets
+            ? '<a class="btn" href="' + esc(s.tickets) + '" target="_blank" rel="noopener">Tickets<span class="sr"> for ' + esc(s.venue) + ', ' + label + '</span></a>'
+            : '<span class="btn" aria-disabled="true">Tickets soon</span>';
+          return '<li class="show">' +
+            '<time datetime="' + iso + '" aria-label="' + label + '"><span class="m">' + months[s.dt.getMonth()] + '</span><span class="d">' + s.dt.getDate() + '</span><span class="w">' + days[s.dt.getDay()] + '</span></time>' +
+            '<div class="where"><strong>' + esc(s.venue) + '</strong>' + (s.city ? '<span>' + esc(s.city) + '</span>' : '') + (s.note ? '<em>' + esc(s.note) + '</em>' : '') + '</div>' +
+            btn + '</li>';
+        }).join('') + '</ol>';
+      }
+
+      if (!SHEET_CSV_URL || SHEET_CSV_URL.indexOf('__') === 0) { el.innerHTML = empty; return; }
+      el.innerHTML = '<p class="empty">Loading tour dates…</p>';
+      const url = SHEET_CSV_URL + (SHEET_CSV_URL.includes('?') ? '&' : '?') + '_cb=' + Date.now();
+      fetch(url)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(txt => render(Papa.parse(txt, { header: true, skipEmptyLines: true }).data))
+        .catch(() => { el.innerHTML = empty; });
+    })();
+  </script>
+
+</body>
+</html>
