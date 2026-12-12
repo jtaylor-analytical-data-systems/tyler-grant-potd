@@ -232,7 +232,7 @@
         return null;
       }
       function safeUrl(u) {
-        u = String(u || '').trim();
+        u = String(u || '').trim().replace(/^(https?):\/*/i, '$1://');  // fixes http:www... and https:/...
         if (/^https?:\/\//i.test(u)) return u;
         if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(u)) return 'https://' + u;  // e.g. www.etix.com/...
         return '';
