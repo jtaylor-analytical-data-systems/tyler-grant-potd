@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <meta name="theme-color" content="#7a2a17" />
-  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Bitter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --canyon: #7a2a17;     /* Gates of Lodore sandstone at dusk */
@@ -22,7 +22,7 @@
       --sun: #f0a830;
       --ink: #2a120a;
       --display: 'Rye', 'Georgia', serif;
-      --body: 'Bitter', Georgia, serif;
+      --body: 'Source Serif 4', Georgia, serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
     html { scroll-behavior: smooth; }
@@ -63,7 +63,13 @@
     .bio p:last-child { font-style: italic; color: var(--sand-dim); }
 
     /* Stage photo break */
-    .stage img { width: 100%; height: clamp(280px, 52vw, 640px); object-fit: cover; object-position: 50% 45%; }
+    .stage img { width: 100%; height: clamp(280px, 52vw, 680px); object-fit: cover; object-position: 50% 40%; }
+
+    /* Photo strip */
+    .photos { padding-block: 0 clamp(4rem, 9vw, 7rem); }
+    .strip { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1.5fr); gap: 1rem; }
+    .strip img { width: 100%; height: clamp(220px, 30vw, 380px); object-fit: cover; border-radius: 4px; }
+    .strip .p2 img { object-position: 50% 30%; }
 
     /* Band */
     .band-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
@@ -104,6 +110,8 @@
       .band-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
+      .strip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .strip .p1 { grid-column: 1 / -1; }
       .show { grid-template-columns: 5rem minmax(0, 1fr); padding-right: 1rem;
         -webkit-mask: radial-gradient(circle 10px at 5rem 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at 5rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
                 mask: radial-gradient(circle 10px at 5rem 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at 5rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
@@ -123,7 +131,7 @@
           <a href="#dates">Tour dates</a>
         </nav>
         <div>
-          <h1><span class="l1">Pickin'</span><span class="l2">On The</span><span class="l3">Dead</span></h1>
+          <h1><span class="l1">Pickin'</span><span class="l2">on the</span><span class="l3">Dead</span></h1>
           <div class="rule" aria-hidden="true"></div>
           <p class="tag">Colorado bluegrass, playing the music of the Grateful Dead</p>
           <a class="cta" href="#dates">See tour dates</a>
@@ -150,8 +158,8 @@
 
     <div class="stage">
       <picture>
-        <source type="image/webp" srcset="img/hero-1200.webp 1200w, img/hero-2000.webp 2000w" sizes="100vw" />
-        <img src="img/hero-2000.jpg" srcset="img/hero-1200.jpg 1200w, img/hero-2000.jpg 2000w" sizes="100vw" loading="lazy" alt="Pickin' On The Dead on the main stage at WinterWonderGrass, playing to a packed festival crowd" />
+        <source type="image/webp" srcset="img/stage-back-1200.webp 1200w, img/stage-back-2000.webp 2000w" sizes="100vw" />
+        <img src="img/stage-back-2000.jpg" srcset="img/stage-back-1200.jpg 1200w, img/stage-back-2000.jpg 2000w" sizes="100vw" loading="lazy" alt="View from behind the drums on the WinterWonderGrass main stage, looking out at a packed crowd, white festival tents and a snowy mountain" />
       </picture>
     </div>
 
@@ -171,6 +179,14 @@
 <li><strong>Tyler Grant</strong><span>Guitar, vocals</span></li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <section class="photos" aria-label="Photos">
+      <div class="wrap strip">
+        <picture class="p1"><source type="image/webp" srcset="img/hero-1200.webp" /><img src="img/hero-1200.jpg" loading="lazy" alt="Pickin' On The Dead on the WinterWonderGrass main stage, framed by giant owl banners, seen from the crowd" /></picture>
+        <picture class="p2"><source type="image/webp" srcset="img/selfie.webp" /><img src="img/selfie.jpg" loading="lazy" alt="The four band members grinning in sunglasses for a selfie on an outdoor stage" /></picture>
+        <picture class="p3"><source type="image/webp" srcset="img/electric.webp" /><img src="img/electric.jpg" loading="lazy" alt="The band playing an electric set under colored stage lights and a mirror ball" /></picture>
       </div>
     </section>
 
