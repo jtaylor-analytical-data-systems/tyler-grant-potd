@@ -99,6 +99,27 @@
     .empty { background: var(--sand); color: var(--ink); padding: 1.5rem 1.75rem; border-radius: 6px; font-size: 1.15rem; }
     .empty a { color: var(--canyon); font-weight: 700; }
 
+
+    /* Honorary members and guests */
+    .friends { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 2rem; border-top: 2px dashed rgba(242,220,179,.35); }
+    .friends h3 { font-family: var(--display); font-weight: 400; color: var(--sun); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; margin-bottom: 1rem; }
+    .friends h4 { font-family: var(--display); font-weight: 400; color: var(--sand); font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.2; margin: 2.5rem 0 1rem; }
+    .hon { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem .75rem; }
+    .hon li { font-weight: 600; font-size: 1.1rem; border: 2px solid rgba(242,220,179,.45); border-radius: 999px; padding: .2rem .9rem; }
+    .guests { list-style: none; columns: 4 11rem; column-gap: 2rem; font-size: .92rem; line-height: 1.55; color: var(--sand-dim); }
+    .guests li { break-inside: avoid; }
+
+    /* Tour photos and socials */
+    .tour-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 2.5rem; }
+    .tour-photos img { width: 100%; height: clamp(220px, 28vw, 360px); object-fit: cover; border-radius: 4px; border: 6px solid var(--sand); }
+    .social { margin-top: 3rem; }
+    .social h3 { font-family: var(--display); font-weight: 400; color: var(--sand); font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; }
+    .social ul { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem; }
+    .social a { display: inline-flex; align-items: center; gap: .6rem; background: var(--sand); color: var(--ink); text-decoration: none; font-weight: 700; padding: .7rem 1.1rem; border-radius: 4px; min-height: 44px; }
+    .social a:hover { background: var(--sun); }
+    .social svg { width: 22px; height: 22px; flex: none; }
+    .social .h { font-weight: 400; font-size: .9rem; color: var(--canyon); }
+
     footer { background: var(--canyon-dk); padding: 2.5rem 0; font-size: .95rem; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
     footer nav { display: flex; gap: 1.5rem; }
@@ -110,6 +131,9 @@
       .band-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
+      .tour-photos { grid-template-columns: 1fr; }
+      .guests { columns: 2; column-gap: 1rem; font-size: .88rem; }
+      .social .h { display: none; }
       .strip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .strip .p1 { grid-column: 1 / -1; }
       .show { grid-template-columns: 5rem minmax(0, 1fr); padding-right: 1rem;
@@ -127,13 +151,13 @@
         <nav aria-label="Page sections">
           <a href="https://www.tylergrant.com">Tyler Grant</a>
           <a href="#about">About</a>
-          <a href="#band">Band</a>
+          <a href="#band">Core Four</a>
           <a href="#dates">Tour dates</a>
         </nav>
         <div>
           <h1><span class="l1">Pickin'</span><span class="l2">on the</span><span class="l3">Dead</span></h1>
           <div class="rule" aria-hidden="true"></div>
-          <p class="tag">Colorado bluegrass, playing the music of the Grateful Dead</p>
+          <p class="tag">Serving Deadheads of Colorado and beyond since 2014</p>
           <a class="cta" href="#dates">See tour dates</a>
         </div>
       </div>
@@ -170,7 +194,7 @@
           <img src="img/band.jpg" width="1400" height="1050" alt="Pickin' On The Dead on an outdoor stage, left to right: Michael Kirkpatrick, Sean Macaulay, Ace Engfer and Tyler Grant" />
         </picture>
         <div>
-          <h2>The band</h2>
+          <h2>The Core Four</h2>
           <p class="lr">Left to right</p>
           <ul class="players">
 <li><strong>Michael Kirkpatrick</strong><span>Mandolin, vocals</span></li>
@@ -179,6 +203,88 @@
 <li><strong>Tyler Grant</strong><span>Guitar, vocals</span></li>
           </ul>
         </div>
+      </div>
+      <div class="wrap friends">
+        <h3>Honorary Band Members</h3>
+        <ul class="hon">
+          <li>Zach Jackson</li>
+          <li>Mark Levy</li>
+          <li>Rob Eaton</li>
+          <li>Bill McKay</li>
+          <li>Kyle Hollingsworth</li>
+          <li>Alex Smith</li>
+          <li>Dana Giove</li>
+        </ul>
+        <h4>Special Guest “Pickers” on our Long, Strange Trip</h4>
+        <ul class="guests">
+          <li>Andy Thorn</li>
+          <li>Bridget Law</li>
+          <li>Billy Failing</li>
+          <li>Emma Rose</li>
+          <li>Billy Strings</li>
+          <li>Lindsay Lou</li>
+          <li>Kyle Tuttle</li>
+          <li>Kimber Ludiker</li>
+          <li>Courtlyn Bills</li>
+          <li>AJ Lee</li>
+          <li>Scotty Stoughton</li>
+          <li>Megan Letts</li>
+          <li>Andy Frasco</li>
+          <li>Mima Naja</li>
+          <li>Tray Wellington</li>
+          <li>Chris Pandolfi</li>
+          <li>Jarrod Walker</li>
+          <li>Kellen Asebroek</li>
+          <li>Jake Simpson</li>
+          <li>Dan Lebowitz</li>
+          <li>Jay Cobb Anderson</li>
+          <li>Tyree Woods</li>
+          <li>John Mailander</li>
+          <li>Nabanita “Bonnie” Sarkar</li>
+          <li>Josiah Nelson</li>
+          <li>Arthur Lee Land</li>
+          <li>Becca Bisque</li>
+          <li>Isaac Cantor</li>
+          <li>Cris Jacobs</li>
+          <li>Michelle Pietrafitta</li>
+          <li>Reid Genuaer</li>
+          <li>Scott Law</li>
+          <li>Ross James</li>
+          <li>Randy Kelly</li>
+          <li>Alex Johnstone</li>
+          <li>Kevin McHugh</li>
+          <li>Jon Stickley</li>
+          <li>Lindsay Pruett</li>
+          <li>Eric Baker</li>
+          <li>Andy Falco</li>
+          <li>Drew Emmitt</li>
+          <li>Silas Herman</li>
+          <li>Daniel Donato</li>
+          <li>Ben Weiss</li>
+          <li>Rob Eaton Jr</li>
+          <li>George Sepmeier</li>
+          <li>Elijah Donovan</li>
+          <li>Evan Shely</li>
+          <li>Dylan Flynn</li>
+          <li>Erik Hill</li>
+          <li>Andy Reiner</li>
+          <li>Daniel Rodriguez</li>
+          <li>Jay Roemer</li>
+          <li>Sam Armstrong-Zickefoose</li>
+          <li>Joe Lessard</li>
+          <li>Sam Kelly</li>
+          <li>Vince Herman</li>
+          <li>Greg Garrison</li>
+          <li>Rowan Lustig</li>
+          <li>Anders Beck</li>
+          <li>Mark Morris</li>
+          <li>Joel Zeiner</li>
+          <li>Adam Frehm</li>
+          <li>Dave Bruzza</li>
+          <li>Tyler Thompson</li>
+          <li>Bob Hemenger</li>
+          <li>Bo Stephenson</li>
+        </ul>
       </div>
     </section>
 
@@ -194,6 +300,18 @@
       <div class="wrap">
         <h2 id="dates-title">Tour dates</h2>
         <div id="show-list"></div>
+        <div class="tour-photos">
+          <picture><source type="image/webp" srcset="img/michael-tyler.webp" /><img src="img/michael-tyler.jpg" width="1400" height="934" loading="lazy" alt="Tyler Grant and Michael Kirkpatrick striking a pose with electric guitar and mandolin on the WinterWonderGrass stage" /></picture>
+          <picture><source type="image/webp" srcset="img/canyon.webp" /><img src="img/canyon.jpg" width="1179" height="741" loading="lazy" alt="Three band members picking acoustic instruments on a red rock ledge above the Green River canyon" /></picture>
+        </div>
+        <div class="social">
+          <h3>Follow along</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/pickinonthedeadofficial/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram<span class="h">@pickinonthedeadofficial</span></a></li>
+            <li><a href="https://www.tiktok.com/@pickinonthedeadofficial" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.5 2.8 2.4 4.6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>TikTok<span class="h">@pickinonthedeadofficial</span></a></li>
+            <li><a href="https://www.facebook.com/PickinOnTheDead" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.8v3h2.6V21" fill="currentColor"/></svg>Facebook<span class="h">PickinOnTheDead</span></a></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
