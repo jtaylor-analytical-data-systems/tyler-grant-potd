@@ -51,7 +51,9 @@
     .cta { display: inline-block; margin-top: 1.75rem; background: var(--sun); color: var(--ink); text-decoration: none; font-weight: 700; padding: .9rem 1.6rem; border-radius: 4px; box-shadow: 4px 4px 0 var(--canyon-dk); }
     .cta:hover { background: var(--sand); }
     .hero-photo { position: relative; }
-    .hero-photo .logo img { position: absolute; inset: auto; top: clamp(1rem, 2.5vw, 2rem); right: clamp(1rem, 2.5vw, 2rem); left: auto; bottom: auto; width: clamp(100px, 11vw, 160px); height: auto; object-fit: contain; z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+    .hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; max-width: 520px; }
+    .hero-foot .logo { flex: none; }
+    .hero-foot .logo img { width: clamp(96px, 10vw, 150px); height: auto; filter: drop-shadow(3px 4px 0 var(--canyon-dk)); }
     .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
 
     section { padding-block: clamp(4rem, 9vw, 7rem); }
@@ -160,15 +162,19 @@
         <div>
           <h1><span class="l1">Pickin'</span><span class="l2">on the</span><span class="l3">Dead</span></h1>
           <div class="rule" aria-hidden="true"></div>
-          <p class="tag">Serving Deadheads of Colorado and beyond since 2014</p>
-          <a class="cta" href="#dates">See tour dates</a>
+          <div class="hero-foot">
+            <div>
+              <p class="tag">Serving Deadheads of Colorado and beyond since 2014</p>
+              <a class="cta" href="#dates">See tour dates</a>
+            </div>
+            <picture class="logo">
+              <source type="image/webp" srcset="img/sticker-240.webp 240w, img/sticker-480.webp 480w" sizes="(max-width: 560px) 96px, 150px" />
+              <img src="img/sticker-480.png" srcset="img/sticker-240.png 240w, img/sticker-480.png 480w" sizes="(max-width: 560px) 96px, 150px" width="480" height="471" alt="Pickin' on the Dead logo sticker: a hand-drawn sun rising over canyon walls and a river, ringed by the band name" />
+            </picture>
+          </div>
         </div>
       </div>
       <div class="hero-photo">
-        <picture class="logo">
-          <source type="image/webp" srcset="img/sticker-240.webp 240w, img/sticker-480.webp 480w" sizes="(max-width: 860px) 100px, 160px" />
-          <img src="img/sticker-480.png" srcset="img/sticker-240.png 240w, img/sticker-480.png 480w" sizes="(max-width: 860px) 100px, 160px" width="480" height="471" alt="Pickin' on the Dead logo sticker: a hand-drawn sun rising over canyon walls and a river, ringed by the band name" />
-        </picture>
         <picture>
           <source type="image/webp" srcset="img/tyler-wwg.webp" />
           <img src="img/tyler-wwg.jpg" alt="Tyler Grant playing electric guitar on stage, seen from behind, facing a festival crowd with snowy mountains beyond" fetchpriority="high" />
