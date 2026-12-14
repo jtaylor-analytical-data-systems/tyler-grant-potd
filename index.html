@@ -27,7 +27,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body { background: var(--canyon); color: var(--sand); font: 1.0625rem/1.75 var(--body); overflow-x: clip; }
+    html { background: var(--ink); }
+    body { max-width: 1600px; margin-inline: auto; box-shadow: 0 0 60px rgba(0,0,0,.45); background: var(--canyon); color: var(--sand); font: 1.0625rem/1.75 var(--body); overflow-x: clip; }
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
     :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
@@ -196,8 +197,8 @@
 
     <div class="stage">
       <picture>
-        <source type="image/webp" srcset="img/stage-back-1200.webp 1200w, img/stage-back-2000.webp 2000w" sizes="100vw" />
-        <img src="img/stage-back-2000.jpg" srcset="img/stage-back-1200.jpg 1200w, img/stage-back-2000.jpg 2000w" sizes="100vw" loading="lazy" alt="View from behind the drums on the WinterWonderGrass main stage, looking out at a packed crowd, white festival tents and a snowy mountain" />
+        <source type="image/webp" srcset="img/stage-back-1200.webp 1200w, img/stage-back-2000.webp 2000w" sizes="(min-width: 1600px) 1600px, 100vw" />
+        <img src="img/stage-back-2000.jpg" srcset="img/stage-back-1200.jpg 1200w, img/stage-back-2000.jpg 2000w" sizes="(min-width: 1600px) 1600px, 100vw" loading="lazy" alt="View from behind the drums on the WinterWonderGrass main stage, looking out at a packed crowd, white festival tents and a snowy mountain" />
       </picture>
     </div>
 
