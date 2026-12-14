@@ -51,8 +51,10 @@
     .cta { display: inline-block; margin-top: 1.75rem; background: var(--sun); color: var(--ink); text-decoration: none; font-weight: 700; padding: .9rem 1.6rem; border-radius: 4px; box-shadow: 4px 4px 0 var(--canyon-dk); }
     .cta:hover { background: var(--sand); }
     .hero-photo { position: relative; }
-    .hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; max-width: 520px; }
-    .hero-foot .logo { flex: none; }
+    .hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; max-width: 520px; }
+    .hero-foot .tag { grid-column: 1; grid-row: 1; }
+    .hero-foot .cta { grid-column: 1; grid-row: 2; justify-self: start; align-self: center; }
+    .hero-foot .logo { grid-column: 2; grid-row: 2; align-self: center; margin-top: 1.75rem; }
     @media (min-width: 1100px) { .hero-foot { max-width: none; } }
     .hero-foot .logo img { width: clamp(77px, 8vw, 120px); height: auto; filter: drop-shadow(3px 4px 0 var(--canyon-dk)); }
     .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
@@ -164,10 +166,8 @@
           <h1><span class="l1">Pickin'</span><span class="l2">on the</span><span class="l3">Dead</span></h1>
           <div class="rule" aria-hidden="true"></div>
           <div class="hero-foot">
-            <div>
-              <p class="tag">Serving Deadheads of Colorado and beyond since 2014</p>
-              <a class="cta" href="#dates">See tour dates</a>
-            </div>
+            <p class="tag">Serving Deadheads of Colorado and beyond since 2014</p>
+            <a class="cta" href="#dates">See tour dates</a>
             <picture class="logo">
               <source type="image/webp" srcset="img/sticker-240.webp 240w, img/sticker-480.webp 480w" sizes="(max-width: 560px) 77px, 120px" />
               <img src="img/sticker-480.png" srcset="img/sticker-240.png 240w, img/sticker-480.png 480w" sizes="(max-width: 560px) 77px, 120px" width="480" height="471" alt="Pickin' on the Dead logo sticker: a hand-drawn sun rising over canyon walls and a river, ringed by the band name" />
