@@ -51,6 +51,7 @@
     .cta { display: inline-block; margin-top: 1.75rem; background: var(--sun); color: var(--ink); text-decoration: none; font-weight: 700; padding: .9rem 1.6rem; border-radius: 4px; box-shadow: 4px 4px 0 var(--canyon-dk); }
     .cta:hover { background: var(--sand); }
     .hero-photo { position: relative; }
+    .hero-photo .logo img { position: absolute; inset: auto; top: clamp(1rem, 2.5vw, 2rem); right: clamp(1rem, 2.5vw, 2rem); left: auto; bottom: auto; width: clamp(110px, 13vw, 180px); height: auto; object-fit: contain; z-index: 2; transform: rotate(6deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
     .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
 
     section { padding-block: clamp(4rem, 9vw, 7rem); }
@@ -131,6 +132,8 @@
       .band-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
+      .hero nav { gap: .85rem; font-size: .85rem; }
+      .hero nav a { white-space: nowrap; }
       .tour-photos { grid-template-columns: 1fr; }
       .guests { columns: 2; column-gap: 1rem; font-size: .88rem; }
       .social .h { display: none; }
@@ -162,6 +165,10 @@
         </div>
       </div>
       <div class="hero-photo">
+        <picture class="logo">
+          <source type="image/webp" srcset="img/logo-240.webp 240w, img/logo-480.webp 480w" sizes="(max-width: 860px) 110px, 180px" />
+          <img src="img/logo-480.png" srcset="img/logo-240.png 240w, img/logo-480.png 480w" sizes="(max-width: 860px) 110px, 180px" width="480" height="452" alt="Pickin' on the Dead logo: a hand-drawn sun rising over red canyon walls and a river, ringed by the band name" />
+        </picture>
         <picture>
           <source type="image/webp" srcset="img/tyler-wwg.webp" />
           <img src="img/tyler-wwg.jpg" alt="Tyler Grant playing electric guitar on stage, seen from behind, facing a festival crowd with snowy mountains beyond" fetchpriority="high" />
@@ -217,73 +224,88 @@
         </ul>
         <h4>Special Guest “Pickers” on our Long, Strange Trip</h4>
         <ul class="guests">
-          <li>Andy Thorn</li>
-          <li>Bridget Law</li>
-          <li>Billy Failing</li>
-          <li>Emma Rose</li>
-          <li>Billy Strings</li>
-          <li>Lindsay Lou</li>
-          <li>Kyle Tuttle</li>
-          <li>Kimber Ludiker</li>
-          <li>Courtlyn Bills</li>
-          <li>AJ Lee</li>
-          <li>Scotty Stoughton</li>
-          <li>Megan Letts</li>
-          <li>Andy Frasco</li>
-          <li>Mima Naja</li>
-          <li>Tray Wellington</li>
-          <li>Chris Pandolfi</li>
-          <li>Jarrod Walker</li>
-          <li>Kellen Asebroek</li>
-          <li>Jake Simpson</li>
-          <li>Dan Lebowitz</li>
+          <li>Jim Allard</li>
           <li>Jay Cobb Anderson</li>
-          <li>Tyree Woods</li>
-          <li>John Mailander</li>
-          <li>Nabanita “Bonnie” Sarkar</li>
-          <li>Josiah Nelson</li>
-          <li>Arthur Lee Land</li>
-          <li>Becca Bisque</li>
-          <li>Isaac Cantor</li>
-          <li>Cris Jacobs</li>
-          <li>Michelle Pietrafitta</li>
-          <li>Reid Genauer</li>
-          <li>Scott Law</li>
-          <li>Ross James</li>
-          <li>Randy Kelly</li>
-          <li>Alex Johnstone</li>
-          <li>Kevin McHugh</li>
-          <li>Jon Stickley</li>
-          <li>Lindsay Pruett</li>
+          <li>Sam Armstrong-Zickefoose</li>
+          <li>Kellen Asebroek</li>
           <li>Eric Baker</li>
-          <li>Andy Falco</li>
-          <li>Drew Emmitt</li>
-          <li>Silas Herman</li>
+          <li>Anders Beck</li>
+          <li>Courtlyn Bills</li>
+          <li>Becca Bisque</li>
+          <li>Dave Bruzza</li>
+          <li>Tyler Cain</li>
+          <li>Isaac Cantor</li>
+          <li>Tim Carbone</li>
+          <li>Jack Cloonan</li>
           <li>Daniel Donato</li>
-          <li>Ben Weiss</li>
-          <li>Rob Eaton Jr</li>
-          <li>George Sepmeier</li>
           <li>Elijah Donovan</li>
-          <li>Evan Shely</li>
+          <li>Rob Eaton Jr</li>
+          <li>Drew Emmitt</li>
+          <li>Billy Failing</li>
+          <li>Andy Falco</li>
           <li>Dylan Flynn</li>
+          <li>Andy Frasco</li>
+          <li>Adam Frehm</li>
+          <li>Greg Garrison</li>
+          <li>Reid Genauer</li>
+          <li>Mei Lin Heirendt</li>
+          <li>Bob Hemenger</li>
+          <li>Silas Herman</li>
+          <li>Vince Herman</li>
           <li>Erik Hill</li>
+          <li>Cris Jacobs</li>
+          <li>Ross James</li>
+          <li>Alex Johnstone</li>
+          <li>Randy Kelly</li>
+          <li>Sam Kelly</li>
+          <li>Arthur Lee Land</li>
+          <li>Jeff Lane</li>
+          <li>Bridget Law</li>
+          <li>Scott Law</li>
+          <li>Dan Lebowitz</li>
+          <li>Kyle Ledson</li>
+          <li>AJ Lee</li>
+          <li>Joe Lessard</li>
+          <li>Megan Letts</li>
+          <li>Lewi Longmire</li>
+          <li>Lindsay Lou</li>
+          <li>Kimber Ludiker</li>
+          <li>Rowan Lustig</li>
+          <li>John Mailander</li>
+          <li>Melissa McGinley</li>
+          <li>Kevin McHugh</li>
+          <li>Alyssa Medina</li>
+          <li>Mark Morris</li>
+          <li>Mima Naja</li>
+          <li>Josiah Nelson</li>
+          <li>Chris Pandolfi</li>
+          <li>Michelle Pietrafitta</li>
+          <li>Lindsay Pruett</li>
+          <li>Jan Purat</li>
           <li>Andy Reiner</li>
           <li>Daniel Rodriguez</li>
           <li>Jay Roemer</li>
-          <li>Sam Armstrong-Zickefoose</li>
-          <li>Joe Lessard</li>
-          <li>Sam Kelly</li>
-          <li>Vince Herman</li>
-          <li>Greg Garrison</li>
-          <li>Rowan Lustig</li>
-          <li>Anders Beck</li>
-          <li>Mark Morris</li>
-          <li>Joel Zeiner</li>
-          <li>Adam Frehm</li>
-          <li>Dave Bruzza</li>
-          <li>Tyler Thompson</li>
-          <li>Bob Hemenger</li>
+          <li>Emma Rose</li>
+          <li>Django Ruckrich</li>
+          <li>Nabanita “Bonnie” Sarkar</li>
+          <li>George Sepmeier</li>
+          <li>Evan Shely</li>
+          <li>Jake Simpson</li>
           <li>Bo Stephenson</li>
+          <li>Jon Stickley</li>
+          <li>Scotty Stoughton</li>
+          <li>Andy Straus</li>
+          <li>Billy Strings</li>
+          <li>Tyler Thompson</li>
+          <li>Andy Thorn</li>
+          <li>Kyle Tuttle</li>
+          <li>Jarrod Walker</li>
+          <li>Ben Weiss</li>
+          <li>Tray Wellington</li>
+          <li>Keller Williams</li>
+          <li>Tyree Woods</li>
+          <li>Erik Yates</li>
+          <li>Joel Zeiner</li>
         </ul>
       </div>
     </section>
